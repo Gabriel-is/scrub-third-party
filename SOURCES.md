@@ -6,6 +6,14 @@ here.
 
 ## Release `media-2026.12` (scrub with mpv 0.42.0)
 
+### Binaries in the release
+
+| File | What | SHA-256 |
+|---|---|---|
+| scrub-media-mac-arm64.tar.gz | macOS Apple Silicon: libmpv, FFmpeg dylibs, ffmpeg, ffprobe, mpv headers, licences, SOURCES.txt (build-media-mac.sh, cache key 9509bb6be5dc) | c70cb081a1ac8c1a59bfe4a7e7d84995915b72303c7e3bbbb2166bef08b40de2 |
+| scrub-media-mac-x86_64.tar.gz | macOS Intel: the same | 5f8f373acd240b2bcdcfd3ea187be2d2c8a3f09e17008b4243c4dfc4f786b04c |
+| libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip | Windows: mpv's official LGPL libmpv, unchanged | 8e5f77430efc53ef175804ba6618527e3af0448a0dcabf04d3cc72659d1a6fce |
+
 ### macOS (arm64 and x86_64), built by `mac/build-media-mac.sh`
 
 | Component | Licence | Archive | SHA-256 | Upstream |

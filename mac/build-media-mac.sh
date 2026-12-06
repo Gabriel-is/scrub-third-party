@@ -114,7 +114,8 @@ unset PKG_CONFIG_PATH
 export CMAKE_PREFIX_PATH="$prefix"
 sdk="$(xcrun --sdk macosx --show-sdk-path)"
 cflags="-arch $arch -isysroot $sdk -mmacosx-version-min=$MACOSX_DEPLOYMENT_TARGET -O2"
-export CFLAGS="$cflags" CXXFLAGS="$cflags" OBJCFLAGS="$cflags" LDFLAGS="-arch $arch -isysroot $sdk -mmacosx-version-min=$MACOSX_DEPLOYMENT_TARGET"
+# headerpad: room for build-mac.sh (dylibbundler) to rewrite install names.
+export CFLAGS="$cflags" CXXFLAGS="$cflags" OBJCFLAGS="$cflags" LDFLAGS="-arch $arch -isysroot $sdk -mmacosx-version-min=$MACOSX_DEPLOYMENT_TARGET -Wl,-headerpad_max_install_names"
 cpu="$([ "$arch" = arm64 ] && echo aarch64 || echo x86_64)"
 cross="$work/cross.ini"
 cat >"$cross" <<EOF

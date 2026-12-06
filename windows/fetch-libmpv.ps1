@@ -12,12 +12,15 @@
 # To update: change $Version and $Sha256 (download the zip, check its .asc
 # signature against mpv's release key, then `Get-FileHash`), and update
 # docs/licenses.md.
+#
+# Usage: scriptsetch-libmpv.ps1 [-Dest <folder>]   (default: vendor\mpv of this checkout)
+param([string]$Dest = "")
 $ErrorActionPreference = "Stop"
 $Version = "0.42.0"
 $Sha256 = "8e5f77430efc53ef175804ba6618527e3af0448a0dcabf04d3cc72659d1a6fce"
 
 $root = Split-Path $PSScriptRoot -Parent
-$dest = Join-Path $root "vendor\mpv"
+$dest = if ($Dest) { $Dest } else { Join-Path $root "vendor\mpv" }
 New-Item -ItemType Directory -Force $dest | Out-Null
 
 $name = "libmpv-v$Version-x86_64-w64-mingw32-lgpl.zip"
